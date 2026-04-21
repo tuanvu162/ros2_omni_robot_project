@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: ros_gki
+    relative_path: urdf/ros_gki.SLDASM.urdf
+  srdf:
+    relative_path: config/ros_gki.srdf
+  package_settings:
+    author_name: TuanVu
+    author_email: tuanvu16205@gmail.com
+    generated_timestamp: 1776682155

@@ -1,0 +1,36 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 50
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    # SỬA DÒNG NÀY: Thay đổi type của gripper
+    gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+arm_controller:
+  ros__parameters:
+    joints:
+      - joint1
+      - joint2
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity # Thêm velocity để MoveIt theo dõi mượt hơn
+
+gripper_controller:
+  ros__parameters:
+    joints:
+      - gripper_l
+      - gripper_r
+    # THÊM CÁC DÒNG DƯỚI ĐÂY: Để tạo Action Server cho MoveIt gọi lệnh
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
